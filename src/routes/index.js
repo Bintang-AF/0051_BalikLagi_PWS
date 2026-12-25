@@ -2,6 +2,11 @@ const express = require('express');
 const router = express.Router();
 const { sequelize } = require('../models');
 const authRoutes = require('./authRoutes');
+const storeRoutes = require('./storeRoutes');
+const rewardRoutes = require('./rewardRoutes');
+const memberCardRoutes = require('./memberCardRoutes');
+const transactionRoutes = require('./transactionRoutes');
+const redemptionRoutes = require('./redemptionRoutes');
 
 router.get('/health', async (req, res) => {
   try {
@@ -20,5 +25,10 @@ router.get('/health', async (req, res) => {
 });
 
 router.use('/auth', authRoutes);
+router.use('/stores', storeRoutes);
+router.use('/rewards', rewardRoutes);
+router.use('/member-cards', memberCardRoutes);
+router.use('/transactions', transactionRoutes);
+router.use('/redemptions', redemptionRoutes);
 
 module.exports = router;
